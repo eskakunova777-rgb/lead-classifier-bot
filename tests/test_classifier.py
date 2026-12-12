@@ -42,7 +42,8 @@ def test_parse_collapses_whitespace_and_truncates():
     ('{"category": "vip", "urgency": "low", "summary": "x", "next_step": "y"}', "category"),
     ('{"category": "spam", "urgency": "asap", "summary": "x", "next_step": "y"}', "urgency"),
     ('{"category": "spam", "urgency": "low", "summary": "  ", "next_step": "y"}', "summary"),
-])
+], ids=["empty", "no_json", "broken_json", "not_object", "missing_fields",
+        "bad_category", "bad_urgency", "empty_summary"])
 def test_parse_rejects_bad_answers(bad, reason):
     with pytest.raises(ParseError, match=reason):
         parse_response(bad)
