@@ -1,0 +1,10 @@
+.env
+venv/
+__pycache__/
+.pytest_cache/
+*.db
+*.db-journal
+skrinshoty/_originaly/
+tekst_dlya_sdachi.txt
+.DS_Store
+otvet_pochemu_etot_keys.txt
